@@ -1,48 +1,239 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Lambda Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps CI/CD Pipeline Dashboard</title>
 
-    <style>
-        body {
-            background: linear-gradient(135deg, #12dd71, #764ba2);
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 100px 20px;
-            color: white;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        h1 {
-            color: #ffeb3b;
-            font-size: 45px;
-            text-shadow: 2px 2px 5px black;
-        
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #090979, #00d4ff);
+    min-height: 100vh;
+    padding: 30px;
+    color: white;
+}
 
-        p {
-            color: #ffffff;
-            font-size: 24px;
-            background-color: rgba(255,255,255,0.2);
-            padding: 20px;
-            border-radius: 15px;
-            display: inline-block;
-        }
+.container {
+    max-width: 1100px;
+    margin: auto;
+    background: rgba(10, 15, 40, 0.95);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px #0008;
+}
 
-        .container {
-            background: rgba(255,255,255,0.15);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-        }
-    </style>
+h1 {
+    text-align: center;
+    color: #00ffcc;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #ccc;
+    margin-bottom: 35px;
+}
+
+.status {
+    text-align: center;
+    background: #073d29;
+    color: #00ff99;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 35px;
+    border: 1px solid #00ff99;
+}
+
+.pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.stage {
+    width: 155px;
+    padding: 25px 10px;
+    text-align: center;
+    border-radius: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 5px 20px #0005;
+}
+
+.stage:hover {
+    transform: translateY(-8px) scale(1.05);
+}
+
+.stage .icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.stage h3 {
+    margin-bottom: 8px;
+}
+
+.stage p {
+    font-size: 12px;
+}
+
+.source {
+    background: linear-gradient(135deg,#ff512f,#dd2476);
+}
+
+.build {
+    background: linear-gradient(135deg,#f7971e,#ffd200);
+    color: #222;
+}
+
+.test {
+    background: linear-gradient(135deg,#00c6ff,#0072ff);
+}
+
+.deploy {
+    background: linear-gradient(135deg,#8e2de2,#4a00e0);
+}
+
+.success {
+    background: linear-gradient(135deg,#11998e,#38ef7d);
+    color: #073d29;
+}
+
+.arrow {
+    font-size: 30px;
+    color: #00ffcc;
+    font-weight: bold;
+}
+
+.info {
+    margin-top: 40px;
+    padding: 20px;
+    background: #172554;
+    border-radius: 12px;
+}
+
+.info h2 {
+    color: #00ffcc;
+    margin-bottom: 15px;
+}
+
+.info p {
+    line-height: 2;
+    color: #ddd;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #00ffcc;
+    font-weight: bold;
+}
+
+@media(max-width: 700px) {
+    .pipeline {
+        flex-direction: column;
+    }
+    .arrow {
+        transform: rotate(90deg);
+    }
+    .stage {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="container">
-        <h1>Welcome to AWS Lambda</h1>
+<div class="container">
 
-        <p>My First Lambda Practical.</p>
+<h1>🚀 DEVOPS CI/CD PIPELINE</h1>
+
+<p class="subtitle">
+Automated Build, Test & Deployment Dashboard
+</p>
+
+<div class="status">
+    ✅ PIPELINE EXECUTION SUCCESSFUL
+</div>
+
+<div class="pipeline">
+
+    <div class="stage source">
+        <div class="icon">📦</div>
+        <h3>SOURCE CODE</h3>
+        <p>GitHub Repository</p>
+        <p>✔ Completed</p>
     </div>
+
+    <div class="arrow">➜</div>
+
+    <div class="stage build">
+        <div class="icon">⚙️</div>
+        <h3>BUILD</h3>
+        <p>Maven / Docker</p>
+        <p>✔ Completed</p>
+    </div>
+
+    <div class="arrow">➜</div>
+
+    <div class="stage test">
+        <div class="icon">🧪</div>
+        <h3>TESTING</h3>
+        <p>Unit Testing</p>
+        <p>✔ Passed</p>
+    </div>
+
+    <div class="arrow">➜</div>
+
+    <div class="stage deploy">
+        <div class="icon">🚀</div>
+        <h3>DEPLOY</h3>
+        <p>AWS EC2 Server</p>
+        <p>✔ Completed</p>
+    </div>
+
+    <div class="arrow">➜</div>
+
+    <div class="stage success">
+        <div class="icon">🎉</div>
+        <h3>LIVE</h3>
+        <p>Application Running</p>
+        <p>✔ Success</p>
+    </div>
+
+</div>
+
+<div class="info">
+    <h2>📊 Deployment Information</h2>
+    <p>🟢 Pipeline Status : SUCCESS</p>
+    <p>🔵 Build Status : COMPLETED</p>
+    <p>🟢 Test Status : PASSED</p>
+    <p>🟣 Deployment : SUCCESSFUL</p>
+    <p>☁️ Environment : AWS EC2</p>
+    <p>🔧 DevOps : CI/CD Automation</p>
+</div>
+
+<div class="footer">
+    <h3>🚀 POWERED BY DEVOPS AUTOMATION 🚀</h3>
+    <p>Build • Test • Deploy • Monitor</p>
+</div>
+
+</div>
 
 </body>
 </html>
