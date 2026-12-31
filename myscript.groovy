@@ -17,7 +17,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh '''
-                    cp /var/lib/jenkins/workspace/testing/index.html /var/www/html/
+                    cp /var/lib/jenkins/workspace/clone-job/index.html /var/www/html/
                 '''
             }
         }
