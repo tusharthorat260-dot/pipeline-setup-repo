@@ -2,19 +2,23 @@ pipeline {
     agent any
 
     stages {
-        stage('pull') {
+        stage('Pull') {
             steps {
-                git branch: 'main', url: 'https://github.com/tusharthorat260-dot/Node-JS_Project.git'
+                git branch: 'main', url: 'https://github.com/tusharthorat260-dot/pipeline-setup-repo.git'
             }
         }
+
         stage('Test') {
             steps {
                 echo 'Testing..'
             }
         }
+
         stage('Deploy') {
             steps {
-                echo 'Deploying....'
+                sh '''
+                    cp /var/lib/jenkins/workspace/testing/index.html /var/www/html/
+                '''
             }
         }
     }
