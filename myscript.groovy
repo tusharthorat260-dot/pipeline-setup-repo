@@ -19,6 +19,7 @@ pipeline {
                 sh '''
                     cp /var/lib/jenkins/workspace/clone-job/suraj.html /var/www/html/
                     cp /var/lib/jenkins/workspace/clone-job/style.css /var/www/html/
+                     cp /var/lib/jenkins/workspace/clone-job/index.html.html /var/www/html/
                 '''
             }
         }
