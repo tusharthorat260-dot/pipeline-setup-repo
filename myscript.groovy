@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Pull') {
             steps {
-                git branch: 'main', url: 'https://github.com/tusharthorat260-dot/pipeline-setup-repo.git'
+                git branch: 'main', url: 'https://github.com/tusharthorat260-dot/target-server-pipeline.git'
             }
         }
 
